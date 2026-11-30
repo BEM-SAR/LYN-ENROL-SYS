@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LYN Languages You Need - Student Enrollment & Expiry System</title>
+  <link rel="canonical" href="https://bem-sar.github.io/LYN-ENROL-SYS/">
+  <meta name="theme-color" content="#009ee3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="LYN-ENROL-SYS">
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Ccircle cx='150' cy='150' r='140' fill='%23ffffff'/%3E%3Cpath d='M 150 15 A 135 135 0 0 1 270 90' fill='none' stroke='%23009ee3' stroke-width='16' stroke-linecap='round'/%3E%3Cpath d='M 40 210 A 135 135 0 0 1 180 282' fill='none' stroke='%23009ee3' stroke-width='16' stroke-linecap='round'/%3E%3Cpath d='M 22 105 A 135 135 0 0 1 42 175' fill='none' stroke='%23f5a623' stroke-width='16' stroke-linecap='round'/%3E%3Ctext x='150' y='175' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='82' fill='%23009ee3'%3ELyn%3C/text%3E%3C/svg%3E">
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -216,6 +221,13 @@
 
       <!-- Quick Actions & Directory Picker Controls -->
       <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Active Live Web Portal Link -->
+        <a href="https://bem-sar.github.io/LYN-ENROL-SYS/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition shadow-sm" title="Open Live Hosted Portal: https://bem-sar.github.io/LYN-ENROL-SYS/">
+          <span class="w-2 h-2 rounded-full bg-emerald-200 animate-pulse"></span>
+          <span>Live Portal</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+        </a>
+
         <!-- Target Directory Picker Button -->
         <button id="btn-set-folder" onclick="selectLocalFolder()" class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition shadow-sm border border-slate-700">
           <i class="fa-solid fa-folder-open text-amber-400"></i>
@@ -225,84 +237,80 @@
         <!-- Pin Program Icon to Desktop Button -->
         <button onclick="openPinDesktopModal()" class="inline-flex items-center gap-2 bg-lyn-blue hover:bg-lyn-darkblue text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition shadow-sm">
           <i class="fa-solid fa-desktop text-amber-300"></i>
-          <span>Pin to Desktop</span>
+          <span>Pin Active Icon</span>
         </button>
         
         <!-- Load Sample Data Button -->
         <button onclick="loadSampleData()" class="inline-flex items-center gap-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition">
           <i class="fa-solid fa-wand-magic-sparkles text-lyn-blue"></i> Demo Data
         </button>
-        
-        <!-- Clear Data Button -->
-        <button onclick="clearAllData()" class="inline-flex items-center gap-1.5 bg-red-50 hover:bg-red-100 text-red-600 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition">
+
+        <!-- Clear Records Button (Password Protected) -->
+        <button onclick="clearAllData()" class="inline-flex items-center gap-1.5 bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition">
           <i class="fa-solid fa-trash-can"></i> Clear
         </button>
       </div>
-
     </div>
   </header>
 
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm"></div>
+
   <!-- Main Content Area -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-grow w-full">
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-    <!-- Notification Toast Alert Container -->
-    <div id="toast-container" class="fixed top-5 right-5 z-50 space-y-2 pointer-events-none"></div>
-
-    <!-- Quick Summary Cards -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between">
+    <!-- Top Quick Stats Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
         <div>
-          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Registered</p>
-          <h3 id="stat-total" class="text-2xl font-bold text-slate-800 mt-1">0</h3>
+          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Enrolled</p>
+          <p id="stat-total" class="text-2xl font-black text-slate-900 mt-1">0</p>
         </div>
-        <div class="w-10 h-10 rounded-xl bg-blue-50 text-lyn-blue flex items-center justify-center font-bold text-lg">
+        <div class="w-10 h-10 rounded-xl bg-blue-50 text-lyn-blue flex items-center justify-center text-lg">
           <i class="fa-solid fa-user-graduate"></i>
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between">
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
         <div>
-          <p class="text-xs font-semibold text-emerald-600 uppercase tracking-wider">Active (Weeks 1-2)</p>
-          <h3 id="stat-green" class="text-2xl font-bold text-emerald-600 mt-1">0</h3>
+          <p class="text-xs font-semibold text-emerald-600 uppercase tracking-wider">Active (Green)</p>
+          <p id="stat-green" class="text-2xl font-black text-emerald-600 mt-1">0</p>
         </div>
-        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-lg">
-          <div class="w-4 h-4 rounded-sm bg-emerald-500 shadow-[0_0_8px_#10b981]"></div>
+        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">
+          <i class="fa-solid fa-circle-check"></i>
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between">
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
         <div>
-          <p class="text-xs font-semibold text-amber-600 uppercase tracking-wider">Ending Soon (Week 3)</p>
-          <h3 id="stat-amber" class="text-2xl font-bold text-amber-600 mt-1">0</h3>
+          <p class="text-xs font-semibold text-amber-600 uppercase tracking-wider">Week 3 (Amber)</p>
+          <p id="stat-amber" class="text-2xl font-black text-amber-600 mt-1">0</p>
         </div>
-        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-lg">
-          <div class="w-4 h-4 rounded-sm bg-amber-500 shadow-[0_0_8px_#f59e0b]"></div>
+        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg">
+          <i class="fa-solid fa-triangle-exclamation"></i>
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between">
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
         <div>
-          <p class="text-xs font-semibold text-red-600 uppercase tracking-wider">Expired (Week 4+)</p>
-          <h3 id="stat-red" class="text-2xl font-bold text-red-600 mt-1">0</h3>
+          <p class="text-xs font-semibold text-red-600 uppercase tracking-wider">Expired (Red)</p>
+          <p id="stat-red" class="text-2xl font-black text-red-600 mt-1">0</p>
         </div>
-        <div class="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center font-bold text-lg">
-          <div class="w-4 h-4 rounded-sm bg-red-500 shadow-[0_0_8px_#ef4444]"></div>
+        <div class="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-lg">
+          <i class="fa-solid fa-clock"></i>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Student Registration Form Card -->
+    <!-- Student Enrollment Registration Form Card -->
     <section class="bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden">
-      <!-- Card Header -->
-      <div class="bg-gradient-to-r from-slate-900 via-lyn-darkblue to-lyn-blue p-4 sm:p-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-white/10 backdrop-blur-md flex items-center justify-center text-amber-400 font-bold text-lg border border-white/20">
-            <i class="fa-solid fa-address-card"></i>
-          </div>
-          <div>
-            <h2 class="text-lg font-bold">New Student Enrollment Register</h2>
-            <p class="text-xs text-blue-100">Fill in student information. Arabic translation and session dates are generated automatically.</p>
-          </div>
+      <div class="bg-gradient-to-r from-lyn-blue to-lyn-darkblue px-6 py-4 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold flex items-center gap-2">
+            <i class="fa-solid fa-id-card-clip"></i>
+            <span>New Student Registration</span>
+          </h2>
+          <p class="text-xs text-blue-100">Complete details below to auto-calculate expiry, generate LYN ENROL-BILL &amp; send receipt.</p>
         </div>
         
         <!-- System Date Override Simulator Banner -->
@@ -313,7 +321,7 @@
         </div>
       </div>
 
-      <!-- Form Inputs Container (Structured matching required fields & responsive columns) -->
+      <!-- Form Inputs Container -->
       <form id="enrollment-form" onsubmit="handleFormSubmit(event)" class="p-4 sm:p-6 space-y-6">
         
         <!-- Input Grid -->
@@ -373,9 +381,10 @@
               <input type="tel" id="input-phone" required 
                      placeholder="+218 91 000 0000" 
                      value="+218 "
+                     oninput="triggerHistoryAutoLookup();"
                      class="w-full pl-9 pr-3 py-2.5 text-sm rounded-xl border border-slate-300 focus:border-lyn-blue focus:ring-2 focus:ring-lyn-blue/20 outline-none transition font-mono font-medium">
             </div>
-            <p class="text-[11px] text-slate-400 mt-1">Used for WhatsApp receipt delivery.</p>
+            <p class="text-[11px] text-slate-400 mt-1">Used for WhatsApp receipt &amp; 5-day reminders.</p>
           </div>
 
           <!-- Field 4: Student's Grade / Course -->
@@ -457,50 +466,77 @@
 
         </div>
 
-        <!-- Field 8: Mode of Fees Payment -->
+        <!-- Field 8: Mode of Fees Payment & Partial/Remaining Breakdown -->
         <div class="space-y-3">
           <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">
-            8. Mode of Fees Payment & Amount <span class="text-red-500">*</span>
+            8. Mode of Fees Payment &amp; Amount <span class="text-red-500">*</span>
           </label>
           
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             
-            <!-- Amount Input -->
-            <div class="relative sm:col-span-1">
-              <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500 font-bold text-xs">LYD</span>
-              <input type="number" id="input-amount" required value="350" min="0" step="5"
-                     class="w-full pl-11 pr-3 py-2 text-sm rounded-xl border border-slate-300 focus:border-lyn-blue focus:ring-2 focus:ring-lyn-blue/20 outline-none font-bold">
+            <!-- Total Course Fees -->
+            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+              <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Total Course Fees (LYD)</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500 font-bold text-xs">LYD</span>
+                <input type="number" id="input-amount" required value="350" min="0" step="5"
+                       oninput="handleFeesCalculation()"
+                       class="w-full pl-11 pr-3 py-2 text-sm rounded-xl border border-slate-300 focus:border-lyn-blue focus:ring-2 focus:ring-lyn-blue/20 outline-none font-bold bg-white">
+              </div>
             </div>
 
-            <!-- Radio Options -->
-            <div class="sm:col-span-3 flex flex-wrap items-center gap-4 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-              <label class="inline-flex items-center gap-2 cursor-pointer text-sm font-semibold text-slate-700">
-                <input type="radio" name="payment_mode" value="Cash" checked onchange="toggleDelayedDate(false)" class="w-4 h-4 text-lyn-blue focus:ring-lyn-blue">
-                <span><i class="fa-solid fa-money-bill-wave text-emerald-600"></i> Cash</span>
-              </label>
+            <!-- Partial Fees Paid -->
+            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+              <label class="block text-[10px] font-bold text-emerald-700 uppercase mb-1">Partial Fees Paid (LYD)</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-emerald-600 font-bold text-xs">LYD</span>
+                <input type="number" id="input-partial-fees" required value="350" min="0" step="5"
+                       oninput="handleFeesCalculation()"
+                       class="w-full pl-11 pr-3 py-2 text-sm rounded-xl border border-slate-300 focus:border-lyn-blue focus:ring-2 focus:ring-lyn-blue/20 outline-none font-bold bg-white text-emerald-700">
+              </div>
+            </div>
 
-              <label class="inline-flex items-center gap-2 cursor-pointer text-sm font-semibold text-slate-700">
-                <input type="radio" name="payment_mode" value="Bank Transfer" onchange="toggleDelayedDate(false)" class="w-4 h-4 text-lyn-blue focus:ring-lyn-blue">
-                <span><i class="fa-solid fa-building-columns text-blue-600"></i> Bank Transfer</span>
-              </label>
+            <!-- Remaining Fees (Auto-Calculated) -->
+            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+              <label class="block text-[10px] font-bold text-amber-700 uppercase mb-1">Remaining Fees (Auto)</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-amber-600 font-bold text-xs">LYD</span>
+                <input type="number" id="input-remaining-fees" readonly value="0"
+                       class="w-full pl-11 pr-3 py-2 text-sm rounded-xl border border-slate-200 bg-amber-50/60 font-bold text-amber-800 outline-none cursor-not-allowed">
+              </div>
+            </div>
 
-              <label class="inline-flex items-center gap-2 cursor-pointer text-sm font-semibold text-slate-700">
-                <input type="radio" name="payment_mode" value="Delayed" onchange="toggleDelayedDate(true)" class="w-4 h-4 text-lyn-blue focus:ring-lyn-blue">
-                <span><i class="fa-solid fa-clock-rotate-left text-amber-600"></i> Delayed Payment</span>
-              </label>
+            <!-- Delay Due Date Picker -->
+            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+              <label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Delay Due Date</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-amber-600">
+                  <i class="fa-solid fa-calendar-day text-xs"></i>
+                </span>
+                <input type="text" id="input-delayed-date" lang="en" placeholder="Select Due Date" readonly
+                       class="w-full pl-8 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white text-slate-800 font-semibold outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer">
+              </div>
+              <p id="delayed-date-formatted-en" class="text-[10px] font-bold text-amber-700 mt-1 truncate">No delay due date</p>
             </div>
           </div>
 
-          <!-- Precise Delayed Date Picker (Shown only if Delayed selected) -->
-          <div id="delayed-date-container" class="hidden animate-fadeIn bg-amber-50 p-3.5 rounded-xl border border-amber-200">
-            <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-              <div class="flex items-center gap-2 text-amber-800 text-xs font-bold">
-                <i class="fa-solid fa-calendar-day text-amber-600 text-sm"></i>
-                <span>Precise Payment Due Date:</span>
-              </div>
-              <input type="text" id="input-delayed-date" lang="en" placeholder="Select Due Date" readonly class="bg-white border border-amber-300 text-slate-800 text-sm font-semibold px-3 py-1.5 rounded-lg outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer">
-              <span id="delayed-date-formatted-en" class="text-xs font-bold text-amber-700">--</span>
-            </div>
+          <!-- Payment Mode Radio Options -->
+          <div class="flex flex-wrap items-center gap-4 bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <span class="text-xs font-bold text-slate-600 uppercase">Payment Method:</span>
+            <label class="inline-flex items-center gap-2 cursor-pointer text-sm font-semibold text-slate-700">
+              <input type="radio" name="payment_mode" value="Cash" checked onchange="toggleDelayedDate(false)" class="w-4 h-4 text-lyn-blue focus:ring-lyn-blue">
+              <span><i class="fa-solid fa-money-bill-wave text-emerald-600"></i> Cash</span>
+            </label>
+
+            <label class="inline-flex items-center gap-2 cursor-pointer text-sm font-semibold text-slate-700">
+              <input type="radio" name="payment_mode" value="Bank Transfer" onchange="toggleDelayedDate(false)" class="w-4 h-4 text-lyn-blue focus:ring-lyn-blue">
+              <span><i class="fa-solid fa-building-columns text-blue-600"></i> Bank Transfer</span>
+            </label>
+
+            <label class="inline-flex items-center gap-2 cursor-pointer text-sm font-semibold text-slate-700">
+              <input type="radio" name="payment_mode" value="Delayed" onchange="toggleDelayedDate(true)" class="w-4 h-4 text-lyn-blue focus:ring-lyn-blue">
+              <span><i class="fa-solid fa-clock-rotate-left text-amber-600"></i> Delayed Payment</span>
+            </label>
           </div>
         </div>
 
@@ -508,7 +544,7 @@
         <div class="pt-2">
           <button type="submit" id="btn-enroll-strip" class="w-full bg-gradient-to-r from-lyn-blue via-lyn-darkblue to-slate-900 hover:from-lyn-darkblue hover:to-black text-white font-black text-base sm:text-lg py-4 px-6 rounded-2xl shadow-lg hover:shadow-xl transition transform active:scale-[0.99] flex items-center justify-center gap-3 uppercase tracking-wider group">
             <i class="fa-solid fa-user-plus text-amber-400 group-hover:rotate-12 transition-transform text-xl"></i>
-            <span>ENROLL STUDENT & GENERATE LYN ENROL-BILL</span>
+            <span>ENROLL STUDENT &amp; GENERATE LYN ENROL-BILL</span>
             <i class="fa-solid fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
           </button>
         </div>
@@ -580,118 +616,144 @@
           <button onclick="downloadMasterRecordPDF()" class="inline-flex items-center gap-1.5 bg-lyn-blue hover:bg-lyn-darkblue text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-xl transition shadow-sm" title="Download Enrolled Students Master Record as PDF">
             <i class="fa-solid fa-file-pdf"></i> Export PDF
           </button>
+
+          <!-- Transfer / Import Old Registration Data -->
+          <button onclick="document.getElementById('import-data-input').click()" class="inline-flex items-center gap-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-xl transition shadow-sm" title="Import or Transfer Old Registration Data (JSON or CSV)">
+            <i class="fa-solid fa-file-import"></i> Import Old Data
+          </button>
+          <input type="file" id="import-data-input" accept=".json,.csv" class="hidden" onchange="handleImportOldData(event)">
+
+          <!-- Full Backup Download (JSON) -->
+          <button onclick="downloadFullBackupJSON()" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-black text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-xl transition shadow-sm" title="Download Complete Database Backup (.json) for Transfer">
+            <i class="fa-solid fa-database"></i> Backup DB
+          </button>
         </div>
       </div>
 
-      <!-- Responsive Table Wrapper -->
+      <!-- Master Record Data Table -->
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
-            <tr class="bg-slate-100 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
-              <th class="py-3 px-4 font-bold">Student Name (EN / AR)</th>
-              <th class="py-3 px-4 font-bold">Phone Number</th>
-              <th class="py-3 px-4 font-bold">Grade / Course</th>
-              <th class="py-3 px-4 font-bold">Enrollment Date</th>
-              <th class="py-3 px-4 font-bold">Session Expiry</th>
-              <th class="py-3 px-4 font-bold text-center">Status Lights</th>
-              <th class="py-3 px-4 font-bold">Payment & Fees</th>
-              <th class="py-3 px-4 font-bold text-center">Actions</th>
+            <tr class="bg-slate-900 text-white text-[11px] uppercase tracking-wider">
+              <th class="py-3 px-4">Student Name (EN / AR)</th>
+              <th class="py-3 px-4">Phone Number</th>
+              <th class="py-3 px-4">Grade / Course</th>
+              <th class="py-3 px-4">Enrolled</th>
+              <th class="py-3 px-4">Expiry (4 Wks)</th>
+              <th class="py-3 px-4 text-center">Status Lights</th>
+              <th class="py-3 px-4">Payment &amp; Fees</th>
+              <th class="py-3 px-4 text-center">Actions</th>
             </tr>
           </thead>
-          <tbody id="students-table-body" class="text-xs sm:text-sm divide-y divide-slate-200">
-            <!-- Dynamically populated -->
+          <tbody id="students-table-body" class="divide-y divide-slate-200 text-xs sm:text-sm">
+            <!-- Dynamically populated student rows -->
           </tbody>
         </table>
       </div>
 
       <!-- Empty Table State -->
-      <div id="table-empty-state" class="hidden py-12 text-center text-slate-400">
-        <i class="fa-solid fa-folder-open text-4xl mb-2 text-slate-300"></i>
-        <p class="text-sm font-semibold">No student records match your criteria.</p>
+      <div id="table-empty-state" class="hidden p-10 text-center space-y-2">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-xl mx-auto">
+          <i class="fa-solid fa-folder-open"></i>
+        </div>
+        <p class="text-sm font-bold text-slate-700">No Enrolled Students Found</p>
+        <p class="text-xs text-slate-500">Enroll a new student above, import old records, or click Demo Data.</p>
       </div>
     </section>
 
   </main>
 
   <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 py-4 px-6 text-center text-xs text-slate-500 mt-auto">
-    <p>&copy; 2026 <strong>LYN Languages You Need Online School</strong> &bull; Student Enrollment & Expiry System</p>
+  <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500 mt-auto">
+    <p class="font-semibold text-slate-700">LYN Languages You Need Online School &bull; Student Enrollment &amp; Expiry Portal</p>
+    <p class="mt-0.5">Active Portal: <a href="https://bem-sar.github.io/LYN-ENROL-SYS/" target="_blank" rel="noopener noreferrer" class="text-lyn-blue font-bold hover:underline">https://bem-sar.github.io/LYN-ENROL-SYS/</a> &bull; Inquiries: +218 92 4 91 92 34</p>
   </footer>
 
-  <!-- PIN PROGRAM ICON TO DESKTOP MODAL -->
-  <div id="pin-desktop-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden overflow-y-auto">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full border border-slate-200 overflow-hidden my-8 transform transition-all">
-      <div class="bg-slate-900 text-white p-4 px-6 flex items-center justify-between">
+  <!-- PIN ACTIVE ICON TO DESKTOP MODAL -->
+  <div id="pin-desktop-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full border border-slate-200 overflow-hidden">
+      <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
         <div class="flex items-center gap-2">
-          <i class="fa-solid fa-desktop text-amber-400 text-lg"></i>
-          <span class="font-bold text-base">Run LYN System as a Real Desktop App</span>
+          <i class="fa-solid fa-desktop text-amber-400"></i>
+          <h3 class="font-bold text-sm sm:text-base">Pin Active LYN-ENROL-SYS Icon to Desktop</h3>
         </div>
-        <button onclick="closePinDesktopModal()" class="text-slate-400 hover:text-white text-lg transition">
+        <button onclick="closePinDesktopModal()" class="text-slate-400 hover:text-white text-lg">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-
-      <div class="p-6 space-y-5">
-        <!-- Why .url failed notice -->
-        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 flex items-start gap-2.5">
-          <i class="fa-solid fa-triangle-exclamation text-amber-600 text-base mt-0.5"></i>
-          <div>
-            <strong>Why did the old <code>.url</code> shortcut fail?</strong> Windows blocks or lacks a file association for downloaded <code>.url</code> files from preview windows. Use <strong>Method 1</strong> or <strong>Method 2</strong> below to make the app 100% active on your Desktop!
+      <div class="p-5 space-y-4">
+        <div class="flex items-center gap-3 bg-blue-50 border border-blue-200 p-3 rounded-xl">
+          <div class="w-12 h-12 rounded-xl bg-white shadow flex items-center justify-center font-black text-lyn-blue text-lg border border-slate-200">
+            Lyn
+          </div>
+          <div class="text-xs">
+            <p class="font-bold text-slate-900">LYN-ENROL-SYS Active Launcher</p>
+            <p class="text-slate-600 mt-0.5">Opens your live hosted portal directly from your Desktop.</p>
           </div>
         </div>
 
-        <!-- Method 1: Standalone HTML App File (Recommended & 100% Reliable) -->
-        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-              <div class="w-11 h-11 bg-white p-1.5 rounded-xl shadow-sm border border-slate-200 flex items-center justify-center">
-                <svg viewBox="0 0 300 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="150" cy="150" r="140" fill="#ffffff"/>
-                  <path d="M 150 15 A 135 135 0 0 1 270 90" fill="none" stroke="#009ee3" stroke-width="16" stroke-linecap="round"/>
-                  <path d="M 40 210 A 135 135 0 0 1 180 282" fill="none" stroke="#009ee3" stroke-width="16" stroke-linecap="round"/>
-                  <path d="M 22 105 A 135 135 0 0 1 42 175" fill="none" stroke="#f5a623" stroke-width="16" stroke-linecap="round"/>
-                  <text x="150" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="74" fill="#009ee3">Lyn</text>
-                </svg>
-              </div>
-              <div>
-                <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Method 1 &bull; Best & Offline-Ready</span>
-                <h4 class="font-bold text-sm text-slate-900 mt-0.5">Save Standalone App File to Desktop</h4>
-                <p class="text-xs text-slate-500 font-mono">LYN-ENROL-SYST.html</p>
-              </div>
-            </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Active Hosted Portal URL</label>
+          <div class="flex items-center gap-2">
+            <input type="text" id="active-portal-url" readonly value="https://bem-sar.github.io/LYN-ENROL-SYS/" class="w-full px-3 py-2 text-xs font-mono bg-slate-100 border border-slate-300 rounded-xl text-slate-800 outline-none">
+            <button type="button" onclick="copyActivePortalUrl()" class="px-3 py-2 bg-slate-800 hover:bg-black text-white text-xs font-bold rounded-xl transition flex-shrink-0">
+              <i class="fa-regular fa-copy"></i> Copy
+            </button>
           </div>
-
-          <p class="text-xs text-slate-600 leading-relaxed">
-            Download the complete program as a self-contained HTML application, move <strong>LYN-ENROL-SYST.html</strong> onto your <strong>Desktop</strong>, and double-click it anytime to launch the active system in Chrome/Edge with full database storage.
-          </p>
-
-          <button onclick="downloadStandaloneApp()" class="w-full inline-flex items-center justify-center gap-2 bg-lyn-blue hover:bg-lyn-darkblue text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition shadow">
-            <i class="fa-solid fa-file-code"></i> Download Standalone App (LYN-ENROL-SYST.html)
-          </button>
         </div>
 
-        <!-- Method 2: Browser Install / Window Shortcut -->
-        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-2.5">
-          <span class="bg-blue-100 text-lyn-darkblue text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Method 2 &bull; Browser Window App</span>
-          <h4 class="font-bold text-sm text-slate-900">Install as a Desktop Window (Chrome / Edge)</h4>
-          <ol class="text-xs text-slate-600 space-y-1.5 list-decimal list-inside">
-            <li>Once you open <strong>LYN-ENROL-SYST.html</strong> in Chrome or Edge, click the browser menu (<strong>&#8942;</strong> or <strong>&hellip;</strong>) at the top-right.</li>
-            <li>Go to <strong>Cast, save, and share</strong> (or <strong>Apps</strong>) &rarr; <strong>Install page as app</strong> / <strong>Create shortcut</strong>.</li>
-            <li>Check <strong>"Open as window"</strong> and click <strong>Install / Create</strong> to place the Lyn icon directly on your Desktop &amp; Taskbar.</li>
-          </ol>
+        <ol class="text-xs text-slate-600 space-y-2 list-decimal pl-4">
+          <li>Click <strong>Download Desktop Launcher (LYN-ENROL-SYS.html)</strong> below and move it onto your <strong>Desktop</strong>.</li>
+          <li>Double-clicking the icon opens <strong>https://bem-sar.github.io/LYN-ENROL-SYS/</strong> immediately without Windows shortcut errors.</li>
+          <li>Or in Chrome/Edge, click <strong>&#8942; &rarr; Cast, save, and share &rarr; Create shortcut</strong> (check <em>Open as window</em>).</li>
+        </ol>
 
-          <button id="btn-pwa-install" onclick="triggerNativeInstall()" class="hidden w-full mt-2 inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition shadow">
-            <i class="fa-solid fa-download"></i> Install App Now
+        <div class="pt-2 flex flex-wrap items-center justify-end gap-2">
+          <button type="button" id="btn-pwa-install" onclick="triggerNativeInstall()" class="hidden px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition">
+            <i class="fa-solid fa-download"></i> Install App
           </button>
-        </div>
-
-        <div class="flex items-center justify-between pt-2 border-t border-slate-200 text-[11px] text-slate-500">
-          <span>Tip: In Windows <strong>Settings &rarr; Apps &rarr; Default apps</strong>, ensure <code>.html</code> is set to Chrome or Edge.</span>
-          <button onclick="closePinDesktopModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs px-4 py-2 rounded-xl transition">
+          <button type="button" onclick="downloadActiveIconLauncher()" class="px-4 py-2 bg-lyn-blue hover:bg-lyn-darkblue text-white text-xs font-bold rounded-xl transition shadow">
+            <i class="fa-solid fa-desktop"></i> Download Desktop Launcher
+          </button>
+          <button type="button" onclick="closePinDesktopModal()" class="px-3.5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold rounded-xl transition">
             Close
           </button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- PASSWORD VERIFICATION MODAL (FOR DELETE & CLEAR ACTIONS) -->
+  <div id="password-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full border border-slate-200 overflow-hidden">
+      <div class="bg-red-700 text-white px-5 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-shield-halved text-amber-300"></i>
+          <h3 class="font-bold text-sm">Security Verification Required</h3>
+        </div>
+        <button onclick="closePasswordModal()" class="text-red-200 hover:text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form onsubmit="submitPasswordVerification(event)" class="p-5 space-y-4">
+        <p id="password-modal-desc" class="text-xs font-medium text-slate-700">
+          Enter administrator password to proceed:
+        </p>
+        <div>
+          <input type="password" id="admin-password-input" required placeholder="Enter password..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:border-red-600 focus:ring-2 focus:ring-red-600/20 outline-none font-mono">
+          <p id="password-error-msg" class="hidden text-xs font-bold text-red-600 mt-1.5">
+            <i class="fa-solid fa-circle-exclamation"></i> Incorrect password! Access denied.
+          </p>
+        </div>
+        <div class="flex items-center justify-end gap-2">
+          <button type="button" onclick="closePasswordModal()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold rounded-xl transition">
+            Cancel
+          </button>
+          <button type="submit" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-xl transition shadow">
+            Verify &amp; Proceed
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -803,16 +865,22 @@
                   <td class="p-2.5 text-center font-bold text-slate-900">
                     <span id="receipt-payment-mode"></span>
                     <div id="receipt-delayed-row" class="text-xs text-amber-700 font-semibold mt-0.5 hidden">
-                      Due Date / <span class="font-arabic">تاريخ الاستحقاق</span>: <span id="receipt-delayed-date" class="font-mono"></span>
+                      Delay Due Date / <span class="font-arabic">تاريخ الاستحقاق</span>: <span id="receipt-delayed-date" class="font-mono"></span>
                     </div>
                   </td>
                   <td class="p-2.5 font-arabic font-bold text-slate-600 text-right" dir="rtl">طريقة الدفع</td>
                 </tr>
-                <!-- Row 7: Total Fees -->
+                <!-- Row 7: Total Fees, Partial Fees & Remaining Balance -->
                 <tr class="bg-emerald-50/60">
-                  <td class="p-3 font-extrabold text-slate-800">Total Fees Paid</td>
-                  <td id="receipt-amount" class="p-3 text-center text-base font-black text-emerald-700"></td>
-                  <td class="p-3 font-arabic font-extrabold text-slate-800 text-right" dir="rtl">إجمالي الرسوم</td>
+                  <td class="p-3 font-extrabold text-slate-800">Fees Breakdown</td>
+                  <td class="p-3 text-center">
+                    <div id="receipt-amount" class="text-base font-black text-emerald-700"></div>
+                    <div class="text-xs font-bold text-slate-700 mt-1">
+                      Paid / <span class="font-arabic">المدفوع</span>: <span id="receipt-partial-fees" class="text-emerald-700"></span> &bull;
+                      Remaining / <span class="font-arabic">المتبقي</span>: <span id="receipt-remaining-fees" class="text-amber-700"></span>
+                    </div>
+                  </td>
+                  <td class="p-3 font-arabic font-extrabold text-slate-800 text-right" dir="rtl">تفاصيل الرسوم</td>
                 </tr>
               </tbody>
             </table>
@@ -884,11 +952,15 @@
        1. GLOBAL STATE, DICTIONARIES & ENGLISH DATE FORMATTER
        ========================================================================== */
     const STORAGE_KEY = 'LYN_ENROLMENT_DB_V1';
+    const REMINDER_LOG_KEY = 'LYN_5DAY_REMINDERS_SENT_V1';
+    const ADMIN_SECURITY_PASS = 'bilong_pass';
+    const ACTIVE_PORTAL_URL = 'https://bem-sar.github.io/LYN-ENROL-SYS/';
     const todayStr = new Date().toISOString().split('T')[0];
 
     let studentsDB = [];
     let currentReceiptStudent = null;
     let localDirectoryHandle = null;
+    let pendingProtectedAction = null;
     let fpEnrollDate = null;
     let fpDelayedDate = null;
     let fpSimDate = null;
@@ -984,23 +1056,43 @@
       document.getElementById('pin-desktop-modal').classList.add('hidden');
     }
 
-    function downloadStandaloneApp() {
-      // Clone current document so modal state is clean in the exported standalone file
-      const docClone = document.documentElement.cloneNode(true);
-      const modalEl = docClone.querySelector('#pin-desktop-modal');
-      if (modalEl) modalEl.classList.add('hidden');
+    function copyActivePortalUrl() {
+      const urlInput = document.getElementById('active-portal-url');
+      urlInput.select();
+      urlInput.setSelectionRange(0, 99999);
+      document.execCommand('copy');
+      showToast('Copied https://bem-sar.github.io/LYN-ENROL-SYS/ to clipboard!', 'success');
+    }
 
-      const fullHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
-      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+    function downloadActiveIconLauncher() {
+      const launcherHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="refresh" content="0; url=${ACTIVE_PORTAL_URL}">
+  <title>LYN-ENROL-SYS - Launching Active Portal...</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Ccircle cx='150' cy='150' r='140' fill='%23ffffff'/%3E%3Cpath d='M 150 15 A 135 135 0 0 1 270 90' fill='none' stroke='%23009ee3' stroke-width='16' stroke-linecap='round'/%3E%3Cpath d='M 40 210 A 135 135 0 0 1 180 282' fill='none' stroke='%23009ee3' stroke-width='16' stroke-linecap='round'/%3E%3Cpath d='M 22 105 A 135 135 0 0 1 42 175' fill='none' stroke='%23f5a623' stroke-width='16' stroke-linecap='round'/%3E%3Ctext x='150' y='175' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='82' fill='%23009ee3'%3ELyn%3C/text%3E%3C/svg%3E">
+  <script>window.location.replace("${ACTIVE_PORTAL_URL}");<\/script>
+</head>
+<body style="font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;background:#f8fafc;color:#0f172a;">
+  <div style="text-align:center;padding:24px;background:#fff;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.08);">
+    <h2 style="margin:0 0 8px;color:#009ee3;">LYN Online School</h2>
+    <p style="margin:0 0 16px;font-size:14px;">Opening active portal...</p>
+    <a href="${ACTIVE_PORTAL_URL}" style="display:inline-block;padding:10px 20px;background:#009ee3;color:#fff;text-decoration:none;border-radius:10px;font-weight:bold;">Launch LYN-ENROL-SYS</a>
+  </div>
+</body>
+</html>`;
+
+      const blob = new Blob([launcherHtml], { type: 'text/html;charset=utf-8' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
-      link.download = 'LYN-ENROL-SYST.html';
+      link.download = 'LYN-ENROL-SYS.html';
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
       URL.revokeObjectURL(link.href);
 
-      showToast('Downloaded LYN-ENROL-SYST.html! Move it to your Desktop and double-click to launch.', 'success');
+      showToast('Downloaded LYN-ENROL-SYS.html! Move it to your Desktop to launch the active site.', 'success');
     }
 
     function transliteratePhonetic(str) {
@@ -1189,203 +1281,93 @@
       calculateSessionExpiry();
       // Re-render table with updated simulation date statuses
       renderTable();
+      // Check automatic 5-day pre-expiry WhatsApp reminders
+      checkAndSendFiveDayReminders();
       showToast('Simulation date updated!', 'info');
     }
 
     /* ==========================================================================
-       4. PAYMENT MODE TOGGLE
+       4. PAYMENT MODE & PARTIAL / REMAINING FEES LOGIC
        ========================================================================== */
+    function handleFeesCalculation() {
+      const totalEl = document.getElementById('input-amount');
+      const partialEl = document.getElementById('input-partial-fees');
+      const remainingEl = document.getElementById('input-remaining-fees');
+
+      const total = Math.max(0, parseFloat(totalEl.value) || 0);
+      let partial = Math.max(0, parseFloat(partialEl.value) || 0);
+      if (partial > total) {
+        partial = total;
+        partialEl.value = total;
+      }
+
+      const remaining = Math.max(0, total - partial);
+      remainingEl.value = remaining;
+
+      // Auto-select Delayed Payment if there is a remaining balance
+      if (remaining > 0) {
+        const delayedRadio = document.querySelector('input[name="payment_mode"][value="Delayed"]');
+        if (delayedRadio && !delayedRadio.checked) {
+          delayedRadio.checked = true;
+          toggleDelayedDate(true);
+        }
+      }
+    }
+
     function toggleDelayedDate(isDelayed) {
-      const container = document.getElementById('delayed-date-container');
       const delayedInput = document.getElementById('input-delayed-date');
       const delayedFormatEn = document.getElementById('delayed-date-formatted-en');
-      
-      if (isDelayed) {
-        container.classList.remove('hidden');
+      const remaining = parseFloat(document.getElementById('input-remaining-fees').value) || 0;
+
+      if (isDelayed || remaining > 0) {
         delayedInput.required = true;
-        // Default delayed date to 2 weeks from today if empty
         if (!delayedInput.value) {
           const d = new Date();
           d.setDate(d.getDate() + 14);
-          const defaultDelayedStr = d.toISOString().split('T')[0];
+          const defaultDelayedStr = toLocalDateStr(d);
           if (fpDelayedDate) {
             fpDelayedDate.setDate(defaultDelayedStr, true);
           } else {
             delayedInput.value = defaultDelayedStr;
           }
         }
-        delayedFormatEn.textContent = formatDateEnglish(delayedInput.value, 'full');
+        delayedFormatEn.textContent = 'Due: ' + formatDateEnglish(delayedInput.value, 'short');
       } else {
-        container.classList.add('hidden');
         delayedInput.required = false;
+        delayedFormatEn.textContent = delayedInput.value
+          ? 'Due: ' + formatDateEnglish(delayedInput.value, 'short')
+          : 'Optional (Required if Delayed/Remaining)';
       }
     }
 
     /* ==========================================================================
-       4. STUDENT HISTORY RECALL & AUTO-LOOKUP LOGIC
+       5. PASSWORD SECURITY GATEWAY FOR DELETE & CLEAR ACTIONS
        ========================================================================== */
-    function triggerHistoryAutoLookup() {
-      const nameVal = document.getElementById('input-name-en').value.trim().toLowerCase();
-      const badge = document.getElementById('history-match-badge');
-      const text = document.getElementById('history-match-text');
+    function openPasswordModal(description, onAuthorizedCallback) {
+      pendingProtectedAction = onAuthorizedCallback;
+      document.getElementById('password-modal-desc').textContent = description;
+      const input = document.getElementById('admin-password-input');
+      input.value = '';
+      document.getElementById('password-error-msg').classList.add('hidden');
+      document.getElementById('password-modal').classList.remove('hidden');
+      setTimeout(() => input.focus(), 50);
+    }
 
-      if (nameVal.length < 2) {
-        badge.classList.add('hidden');
-        return;
-      }
+    function closePasswordModal() {
+      pendingProtectedAction = null;
+      document.getElementById('password-modal').classList.add('hidden');
+    }
 
-      const matches = studentsDB.filter(s => s.nameEn.toLowerCase().includes(nameVal));
-      if (matches.length > 0) {
-        text.textContent = `Found ${matches.length} past enrollment record(s) for "${matches[0].nameEn}"!`;
-        badge.classList.remove('hidden');
+    function submitPasswordVerification(event) {
+      event.preventDefault();
+      const entered = document.getElementById('admin-password-input').value;
+      if (entered === ADMIN_SECURITY_PASS) {
+        const action = pendingProtectedAction;
+        closePasswordModal();
+        if (typeof action === 'function') action();
       } else {
-        badge.classList.add('hidden');
+        document.getElementById('password-error-msg').classList.remove('hidden');
       }
-    }
-
-    function recallMatchedStudentHistory() {
-      const nameVal = document.getElementById('input-name-en').value.trim().toLowerCase();
-      const match = studentsDB.find(s => s.nameEn.toLowerCase().includes(nameVal));
-      if (match) {
-        loadStudentToForm(match);
-      }
-    }
-
-    function loadStudentToForm(student) {
-      document.getElementById('input-name-en').value = student.nameEn;
-      document.getElementById('input-name-ar').value = student.nameAr;
-      document.getElementById('input-phone').value = student.phone;
-      document.getElementById('input-grade').value = student.grade;
-      document.getElementById('input-amount').value = student.amount;
-      
-      showToast(`Loaded ${student.nameEn}'s profile into form!`, 'info');
-      document.getElementById('enrollment-form').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function renderHistoryLedger() {
-      const container = document.getElementById('history-ledger-container');
-      const query = (document.getElementById('history-search-input')?.value || '').toLowerCase();
-      const simDate = getSelectedSimulationDate();
-
-      container.innerHTML = '';
-
-      // Group history by normalized phone or name
-      const groups = {};
-      studentsDB.forEach(st => {
-        const key = st.phone.replace(/[^\d]/g, '') || st.nameEn.toLowerCase();
-        if (!groups[key]) {
-          groups[key] = {
-            studentNameEn: st.nameEn,
-            studentNameAr: st.nameAr,
-            phone: st.phone,
-            records: []
-          };
-        }
-        groups[key].records.push(st);
-      });
-
-      const groupKeys = Object.keys(groups).filter(k => {
-        const g = groups[k];
-        return g.studentNameEn.toLowerCase().includes(query) ||
-               g.studentNameAr.toLowerCase().includes(query) ||
-               g.phone.includes(query);
-      });
-
-      if (groupKeys.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-8 text-slate-400">
-            <i class="fa-solid fa-clock-rotate-left text-3xl mb-2 text-slate-300"></i>
-            <p class="text-xs font-semibold">No enrollment history matches found.</p>
-          </div>
-        `;
-        return;
-      }
-
-      groupKeys.forEach(key => {
-        const group = groups[key];
-        const card = document.createElement('div');
-        card.className = 'bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3';
-
-        let recordsHtml = '';
-        group.records.forEach((rec, idx) => {
-          const { status, text } = calculateStatusFromDates(rec.enrollDate, simDate);
-          recordsHtml += `
-            <div class="bg-white p-3 rounded-lg border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-              <div class="space-y-1">
-                <div class="flex items-center gap-2">
-                  <span class="font-bold text-slate-800">Session #${group.records.length - idx}</span>
-                  <span class="bg-blue-50 text-lyn-blue px-2 py-0.5 rounded font-semibold text-[11px]">${rec.grade}</span>
-                  <span class="font-mono text-slate-400 text-[10px]">${rec.id}</span>
-                </div>
-                <div class="text-slate-500 font-medium">
-                  Enrollment: <strong class="text-slate-700">${formatDateEnglish(rec.enrollDate)}</strong> | 
-                  Expiry: <strong class="text-lyn-blue">${formatDateEnglish(rec.expiryDate)}</strong>
-                </div>
-              </div>
-
-              <div class="flex items-center gap-3">
-                <div class="flex items-center gap-1.5 bg-slate-900 px-2 py-1 rounded-lg" title="${text}">
-                  <div class="status-sq sq-green ${status === 'GREEN' ? 'active' : 'inactive'}"></div>
-                  <div class="status-sq sq-amber ${status === 'AMBER' ? 'active' : 'inactive'}"></div>
-                  <div class="status-sq sq-red ${status === 'RED' ? 'active' : 'inactive'}"></div>
-                </div>
-
-                <div class="flex items-center gap-1">
-                  <button onclick='viewReceiptById("${rec.id}")' class="px-2 py-1 bg-lyn-blue text-white rounded font-bold text-[11px] hover:bg-lyn-darkblue transition">
-                    <i class="fa-solid fa-receipt"></i> Bill
-                  </button>
-                  <button onclick='loadStudentToForm(${JSON.stringify(rec)})' class="px-2 py-1 bg-slate-200 text-slate-700 rounded font-bold text-[11px] hover:bg-slate-300 transition" title="Load into form">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Load
-                  </button>
-                </div>
-              </div>
-            </div>
-          `;
-        });
-
-        card.innerHTML = `
-          <div class="flex items-center justify-between border-b border-slate-200 pb-2">
-            <div>
-              <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
-                <span>${escapeHtml(group.studentNameEn)}</span>
-                <span class="text-lyn-blue font-arabic text-xs" dir="rtl">(${escapeHtml(group.studentNameAr)})</span>
-              </h3>
-              <p class="text-xs font-mono text-slate-500">${escapeHtml(group.phone)} &bull; ${group.records.length} Total Enrollment(s)</p>
-            </div>
-            <button onclick='loadStudentToForm(${JSON.stringify(group.records[0])})' class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
-              <i class="fa-solid fa-user-pen"></i> Re-Enroll Student
-            </button>
-          </div>
-          <div class="space-y-2">
-            ${recordsHtml}
-          </div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    /* ==========================================================================
-       5. PIN PROGRAM ICON TO DESKTOP LOGIC
-       ========================================================================== */
-    function openPinDesktopModal() {
-      document.getElementById('pin-desktop-modal').classList.remove('hidden');
-    }
-
-    function closePinDesktopModal() {
-      document.getElementById('pin-desktop-modal').classList.add('hidden');
-    }
-
-    function downloadDesktopShortcut() {
-      const urlContent = `[InternetShortcut]\nURL=${window.location.href}\nIconIndex=0\nIconFile=${window.location.href}\n`;
-      const blob = new Blob([urlContent], { type: 'application/x-mswinurl' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = 'LYN Online School Portal.url';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-
-      showToast('Downloaded LYN Desktop Shortcut file!', 'success');
     }
 
     /* ==========================================================================
@@ -1399,23 +1381,19 @@
       const phone = document.getElementById('input-phone').value.trim();
       const grade = document.getElementById('input-grade').value;
       const enrollDate = document.getElementById('input-enroll-date').value;
-      const amount = document.getElementById('input-amount').value;
+      const amount = parseFloat(document.getElementById('input-amount').value) || 0;
+      const partialFees = parseFloat(document.getElementById('input-partial-fees').value) || 0;
+      const remainingFees = Math.max(0, amount - partialFees);
       
       const paymentModeEl = document.querySelector('input[name="payment_mode"]:checked');
       const paymentMode = paymentModeEl ? paymentModeEl.value : 'Cash';
-      let delayedDate = '';
+      const delayedDate = document.getElementById('input-delayed-date').value || '';
 
-      if (paymentMode === 'Delayed') {
-        delayedDate = document.getElementById('input-delayed-date').value;
-        if (!delayedDate) {
-          showToast('Please specify the delayed payment date!', 'error');
-          return;
-        }
+      if ((paymentMode === 'Delayed' || remainingFees > 0) && !delayedDate) {
+        showToast('Please specify the Delay Due Date for remaining/delayed fees!', 'error');
+        return;
       }
 
-      // Calculate expiry date (+28 days)
-      const eDateObj = new Date(enrollDate);
-      const expDateObj = new Date(eDateObj);
       // Calculate expiry date (4 weeks = 20 school weekdays Sat-Wed, skipping Thu-Fri weekend)
       const expiryDate = computeExpiryDateFromEnrollment(enrollDate);
 
@@ -1434,7 +1412,9 @@
         grade,
         enrollDate,
         expiryDate,
-        amount,
+        amount: String(amount),
+        partialFees: String(partialFees),
+        remainingFees: String(remainingFees),
         paymentMode,
         delayedDate,
         issueTimestamp,
@@ -1455,6 +1435,11 @@
       document.getElementById('input-name-en').value = '';
       document.getElementById('input-name-ar').value = '';
       document.getElementById('input-phone').value = '+218 ';
+      document.getElementById('input-partial-fees').value = document.getElementById('input-amount').value;
+      document.getElementById('input-remaining-fees').value = '0';
+      if (fpDelayedDate) fpDelayedDate.clear();
+      document.getElementById('input-delayed-date').value = '';
+      document.getElementById('delayed-date-formatted-en').textContent = 'No delay due date';
       document.getElementById('history-match-badge').classList.add('hidden');
       showToast(`${nameEn} enrolled successfully!`, 'success');
     }
@@ -1500,20 +1485,25 @@
 
       if (filtered.length === 0) {
         emptyState.classList.remove('hidden');
+        updateStats();
         return;
-      } else {
-        emptyState.classList.add('hidden');
       }
+      emptyState.classList.add('hidden');
 
       filtered.forEach(st => {
         const { status, text } = calculateStatusFromDates(st.enrollDate, simDate);
         const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-50 transition border-b border-slate-200';
+        tr.className = 'hover:bg-slate-50 transition';
 
-        // Payment status badge
+        // Payment status badge with Partial & Remaining breakdown
+        const totalVal = parseFloat(st.amount) || 0;
+        const paidVal = st.partialFees !== undefined ? parseFloat(st.partialFees) : totalVal;
+        const remVal = st.remainingFees !== undefined ? parseFloat(st.remainingFees) : Math.max(0, totalVal - paidVal);
+
         let paymentBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800"><i class="fa-solid fa-check text-[10px]"></i> ${st.paymentMode}</span>`;
-        if (st.paymentMode === 'Delayed') {
-          paymentBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800" title="Due: ${formatDateEnglish(st.delayedDate)}"><i class="fa-solid fa-clock text-[10px]"></i> Delayed (${formatDateEnglish(st.delayedDate)})</span>`;
+        if (st.paymentMode === 'Delayed' || remVal > 0) {
+          const dueLabel = st.delayedDate ? formatDateEnglish(st.delayedDate) : 'Pending';
+          paymentBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800" title="Delay Due Date: ${dueLabel}"><i class="fa-solid fa-clock text-[10px]"></i> ${st.paymentMode} (Due: ${dueLabel})</span>`;
         }
 
         tr.innerHTML = `
@@ -1542,17 +1532,20 @@
           </td>
           <td class="py-3 px-4">
             ${paymentBadge}
-            <div class="text-[11px] font-bold text-slate-500 mt-0.5">${st.amount} LYD</div>
+            <div class="text-[11px] font-bold text-slate-600 mt-0.5">Total: ${totalVal} LYD | Paid: <span class="text-emerald-700">${paidVal}</span> | Rem: <span class="text-amber-700">${remVal}</span></div>
           </td>
           <td class="py-3 px-4 text-center">
             <div class="flex items-center justify-center gap-1.5">
               <button onclick='viewReceiptById("${st.id}")' class="p-1.5 bg-blue-50 text-lyn-blue hover:bg-lyn-blue hover:text-white rounded-lg transition" title="View / Print Receipt">
                 <i class="fa-solid fa-receipt"></i>
               </button>
-              <button onclick='shareWhatsAppDirect("${st.phone}", "${st.nameEn}", "${st.enrollDate}", "${st.expiryDate}", "${st.amount}")' class="p-1.5 bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white rounded-lg transition" title="Send WhatsApp Message">
+              <button onclick='sendFiveDayReminderWhatsApp("${st.id}", false)' class="p-1.5 bg-amber-50 text-amber-600 hover:bg-amber-500 hover:text-white rounded-lg transition" title="Send 5-Day Pre-Expiry WhatsApp Reminder">
+                <i class="fa-solid fa-bell"></i>
+              </button>
+              <button onclick='shareWhatsAppDirect("${st.phone}", "${st.nameEn}", "${st.enrollDate}", "${st.expiryDate}", "${st.amount}")' class="p-1.5 bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white rounded-lg transition" title="Send WhatsApp Receipt">
                 <i class="fa-brands fa-whatsapp"></i>
               </button>
-              <button onclick='deleteStudent("${st.id}")' class="p-1.5 bg-red-50 text-red-600 hover:bg-red-600 hover:text-white rounded-lg transition" title="Delete Record">
+              <button onclick='deleteStudent("${st.id}")' class="p-1.5 bg-red-50 text-red-600 hover:bg-red-600 hover:text-white rounded-lg transition" title="Delete Record (Password Protected)">
                 <i class="fa-solid fa-trash"></i>
               </button>
             </div>
@@ -1760,21 +1753,25 @@
     }
 
     function deleteStudent(id) {
-      if (confirm('Are you sure you want to delete this student record?')) {
+      const target = studentsDB.find(s => s.id === id);
+      const label = target ? target.nameEn : id;
+      openPasswordModal(`Enter password to permanently delete student record "${label}":`, () => {
         studentsDB = studentsDB.filter(s => s.id !== id);
         saveDB();
         renderTable();
-        showToast('Record deleted.', 'info');
-      }
+        renderHistoryLedger();
+        showToast('Record deleted securely.', 'info');
+      });
     }
 
     function clearAllData() {
-      if (confirm('Clear all student enrollment records? This cannot be undone.')) {
+      openPasswordModal('Enter password to permanently clear ALL student enrollment records:', () => {
         studentsDB = [];
         saveDB();
         renderTable();
-        showToast('All records cleared.', 'info');
-      }
+        renderHistoryLedger();
+        showToast('All records cleared securely.', 'info');
+      });
     }
 
     /* ==========================================================================
@@ -1790,6 +1787,10 @@
     function openReceiptModal(student, autoProcess = false) {
       currentReceiptStudent = student;
 
+      const totalVal = parseFloat(student.amount) || 0;
+      const paidVal = student.partialFees !== undefined ? parseFloat(student.partialFees) : totalVal;
+      const remVal = student.remainingFees !== undefined ? parseFloat(student.remainingFees) : Math.max(0, totalVal - paidVal);
+
       document.getElementById('receipt-id').textContent = '#' + student.id;
       document.getElementById('receipt-name-en').textContent = student.nameEn;
       document.getElementById('receipt-name-ar').textContent = student.nameAr;
@@ -1798,7 +1799,9 @@
       document.getElementById('receipt-grade-ar').textContent = gradeArabicMap[student.grade] || student.grade;
       document.getElementById('receipt-enroll-date').textContent = formatDateEnglish(student.enrollDate, 'full');
       document.getElementById('receipt-expiry-date').textContent = formatDateEnglish(student.expiryDate, 'full');
-      document.getElementById('receipt-amount').textContent = student.amount + ' LYD / دينار ليبي';
+      document.getElementById('receipt-amount').textContent = totalVal + ' LYD / دينار ليبي';
+      document.getElementById('receipt-partial-fees').textContent = paidVal + ' LYD';
+      document.getElementById('receipt-remaining-fees').textContent = remVal + ' LYD';
       document.getElementById('receipt-issue-date').textContent = student.issueTimestamp || new Date().toLocaleString('en-US');
 
       // Status indicator in receipt
@@ -1829,7 +1832,7 @@
       // Bilingual Payment Details
       document.getElementById('receipt-payment-mode').textContent = paymentModeArabicMap[student.paymentMode] || student.paymentMode;
       const delayedRow = document.getElementById('receipt-delayed-row');
-      if (student.paymentMode === 'Delayed') {
+      if (student.delayedDate && (student.paymentMode === 'Delayed' || remVal > 0)) {
         delayedRow.classList.remove('hidden');
         document.getElementById('receipt-delayed-date').textContent = formatDateEnglish(student.delayedDate, 'full');
       } else {
@@ -1907,6 +1910,9 @@
       const cleanPhone = st.phone.replace(/[^\d+]/g, '');
       const gradeAr = gradeArabicMap[st.grade] || st.grade;
       const payAr = paymentModeArabicMap[st.paymentMode] || st.paymentMode;
+      const totalVal = parseFloat(st.amount) || 0;
+      const paidVal = st.partialFees !== undefined ? parseFloat(st.partialFees) : totalVal;
+      const remVal = st.remainingFees !== undefined ? parseFloat(st.remainingFees) : Math.max(0, totalVal - paidVal);
 
       const message = `*LYN ONLINE SCHOOL - LYN ENROL-BILL* 🎓\n` +
                       `*مدرسة لين للغات - إيصال تسجيل طالب*\n` +
@@ -1916,8 +1922,9 @@
                       `*Grade / المستوى:* ${st.grade} (${gradeAr})\n` +
                       `*Enrollment Date / تاريخ التسجيل:* ${formatDateEnglish(st.enrollDate, 'full')}\n` +
                       `*Session Expiry / انتهاء الدورة:* ${formatDateEnglish(st.expiryDate, 'full')} (4 Weeks / 20 School Days Sat–Wed)\n` +
-                      `*Payment / الدفع:* ${payAr}${st.paymentMode === 'Delayed' ? ' - Due: ' + formatDateEnglish(st.delayedDate, 'full') : ''}\n` +
-                      `*Total Fees / الرسوم:* ${st.amount} LYD\n` +
+                      `*Payment / الدفع:* ${payAr}${st.delayedDate ? ' - Due: ' + formatDateEnglish(st.delayedDate, 'full') : ''}\n` +
+                      `*Total Fees / إجمالي الرسوم:* ${totalVal} LYD\n` +
+                      `*Partial Paid / المدفوع:* ${paidVal} LYD | *Remaining / المتبقي:* ${remVal} LYD\n` +
                       `*Issued On / تاريخ الإصدار:* ${st.issueTimestamp}\n` +
                       `------------------------------------\n` +
                       `Thank you for enrolling with LYN School!\n` +
@@ -1937,30 +1944,377 @@
       }
     }
 
+    /* ==========================================================================
+       8. AUTOMATIC 5-DAY PRE-EXPIRY WHATSAPP REMINDER (BILINGUAL EN & AR)
+       ========================================================================== */
+    function buildFiveDayReminderMessage(student) {
+      const preciseExpiryEn = formatDateEnglish(student.expiryDate, 'full');
+      const remVal = student.remainingFees !== undefined
+        ? parseFloat(student.remainingFees)
+        : Math.max(0, (parseFloat(student.amount) || 0) - (parseFloat(student.partialFees) || 0));
+
+      const remNoteEn = remVal > 0 ? ` (Remaining fees: ${remVal} LYD)` : '';
+      const remNoteAr = remVal > 0 ? ` (الرسوم المتبقية: ${remVal} دينار ليبي)` : '';
+
+      const msgEn = `Dear parents, this is to remind you that this course session ends soon (${preciseExpiryEn}). Please, make sure the fees are paid${remNoteEn}. You can re-enroll the students for a new course session, for a better follow-up. Thanks.`;
+      const msgAr = `أولياء الأمور الأعزاء، نود تذكيركم بأن هذه الدورة التدريبية ستنتهي قريباً بتاريخ (${preciseExpiryEn}). يرجى التأكد من سداد الرسوم الدراسية${remNoteAr}. يمكنكم إعادة تسجيل الطلاب في دورة جديدة لضمان متابعة أفضل. شكراً لكم.`;
+
+      return `*LYN ONLINE SCHOOL - Course Session Reminder* 🔔\n` +
+             `Student: ${student.nameEn} (${student.nameAr})\n\n` +
+             `${msgEn}\n\n` +
+             `${msgAr}\n\n` +
+             `Inquiries / للاستفسار: +218 92 4 91 92 34`;
+    }
+
+    function sendFiveDayReminderWhatsApp(studentId, isAuto = false) {
+      const student = studentsDB.find(s => s.id === studentId);
+      if (!student) return;
+
+      const cleanPhone = student.phone.replace(/[^\d]/g, '');
+      if (!cleanPhone) return;
+
+      const fullText = buildFiveDayReminderMessage(student);
+      const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(fullText)}`;
+      const popup = window.open(waUrl, '_blank');
+
+      if (!popup && isAuto) {
+        showToast(`5-Day Reminder ready for ${student.nameEn} — click the bell icon if popup was blocked.`, 'info');
+      } else {
+        showToast(`5-Day WhatsApp reminder opened for ${student.nameEn}!`, 'success');
+      }
+    }
+
+    function checkAndSendFiveDayReminders() {
+      const simDateStr = getSelectedSimulationDate();
+      const simObj = parseLocalDate(simDateStr);
+      let sentLog = {};
+      try {
+        sentLog = JSON.parse(localStorage.getItem(REMINDER_LOG_KEY) || '{}');
+      } catch (e) {
+        sentLog = {};
+      }
+
+      let logUpdated = false;
+      studentsDB.forEach(st => {
+        if (!st.expiryDate) return;
+        const expObj = parseLocalDate(st.expiryDate);
+        const diffDays = Math.round((expObj - simObj) / (1000 * 60 * 60 * 24));
+        const logKey = `${st.id}_${simDateStr}`;
+
+        // Trigger automatically when 5 days (or fewer, >= 0) remain before session end
+        if (diffDays <= 5 && diffDays >= 0 && !sentLog[logKey]) {
+          sentLog[logKey] = new Date().toISOString();
+          logUpdated = true;
+          sendFiveDayReminderWhatsApp(st.id, true);
+        }
+      });
+
+      if (logUpdated) {
+        localStorage.setItem(REMINDER_LOG_KEY, JSON.stringify(sentLog));
+      }
+    }
+
     function shareWhatsAppDirect(phone, name, enroll, expiry, amount) {
       const cleanPhone = phone.replace(/[^\d+]/g, '');
       const msg = `Hello ${name}, your enrollment at LYN School is confirmed.\nEnrollment Date: ${formatDateEnglish(enroll, 'full')}\nSession Expiry: ${formatDateEnglish(expiry, 'full')}\nFees: ${amount} LYD.\nInquiries: +218 92 4 91 92 34`;
       window.open(`https://wa.me/${cleanPhone.replace('+', '')}?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
-    function deleteStudent(id) {
-      if (confirm('Are you sure you want to delete this student record?')) {
-        studentsDB = studentsDB.filter(s => s.id !== id);
-        saveDB();
-        renderTable();
-        renderHistoryLedger();
-        showToast('Record deleted.', 'info');
+    /* ==========================================================================
+       9. STUDENT PREVIOUS ENROLLMENT HISTORY LOOKUP & LEDGER
+       ========================================================================== */
+    let matchedHistoryStudent = null;
+
+    function triggerHistoryAutoLookup() {
+      const nameVal = document.getElementById('input-name-en').value.trim().toLowerCase();
+      const phoneVal = document.getElementById('input-phone').value.replace(/\s+/g, '');
+      const badge = document.getElementById('history-match-badge');
+      const matchText = document.getElementById('history-match-text');
+
+      if (nameVal.length < 3 && phoneVal.length < 8) {
+        badge.classList.add('hidden');
+        matchedHistoryStudent = null;
+        return;
+      }
+
+      const matches = studentsDB.filter(st => {
+        const stName = st.nameEn.toLowerCase();
+        const stPhone = st.phone.replace(/\s+/g, '');
+        return (nameVal.length >= 3 && stName.includes(nameVal)) ||
+               (phoneVal.length >= 8 && stPhone.includes(phoneVal));
+      });
+
+      if (matches.length > 0) {
+        matchedHistoryStudent = matches[0];
+        matchText.textContent = `${matches.length} past record(s) found for ${matches[0].nameEn}`;
+        badge.classList.remove('hidden');
+      } else {
+        matchedHistoryStudent = null;
+        badge.classList.add('hidden');
       }
     }
 
-    function clearAllData() {
-      if (confirm('Clear all student enrollment records? This cannot be undone.')) {
-        studentsDB = [];
-        saveDB();
-        renderTable();
-        renderHistoryLedger();
-        showToast('All records cleared.', 'info');
+    function recallMatchedStudentHistory() {
+      if (!matchedHistoryStudent) return;
+      document.getElementById('input-name-en').value = matchedHistoryStudent.nameEn;
+      document.getElementById('input-name-ar').value = matchedHistoryStudent.nameAr;
+      document.getElementById('input-phone').value = matchedHistoryStudent.phone;
+      document.getElementById('input-grade').value = matchedHistoryStudent.grade;
+
+      // Carry over previous course fees & any unpaid balance from previous registration
+      const prevTotal = parseFloat(matchedHistoryStudent.amount) || 350;
+      const prevRem = parseFloat(matchedHistoryStudent.remainingFees) || 0;
+      const carriedTotal = prevTotal + prevRem;
+
+      document.getElementById('input-amount').value = carriedTotal;
+      document.getElementById('input-partial-fees').value = carriedTotal;
+      handleFeesCalculation();
+
+      if (matchedHistoryStudent.paymentMode) {
+        const radio = document.querySelector(`input[name="payment_mode"][value="${matchedHistoryStudent.paymentMode}"]`);
+        if (radio) {
+          radio.checked = true;
+          toggleDelayedDate(matchedHistoryStudent.paymentMode === 'Delayed');
+        }
       }
+
+      // Set new enrollment date to today's active school day and scroll smoothly to the form
+      const todaySchoolObj = new Date();
+      while (!isSchoolWeekday(todaySchoolObj)) {
+        todaySchoolObj.setDate(todaySchoolObj.getDate() + 1);
+      }
+      const newEnrollStr = toLocalDateStr(todaySchoolObj);
+      if (fpEnrollDate) {
+        fpEnrollDate.setDate(newEnrollStr, true);
+      } else {
+        document.getElementById('input-enroll-date').value = newEnrollStr;
+        calculateSessionExpiry();
+      }
+
+      document.getElementById('history-search-input').value = matchedHistoryStudent.nameEn;
+      renderHistoryLedger();
+      document.getElementById('enrollment-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      const balanceNote = prevRem > 0 ? ` (includes ${prevRem} LYD unpaid balance from previous session)` : '';
+      showToast(`Transferred ${matchedHistoryStudent.nameEn}'s profile into new enrollment${balanceNote}!`, 'success');
+    }
+
+    /* ==========================================================================
+       10. TRANSFER / IMPORT & BACKUP OLD REGISTRATION DATA (JSON & CSV)
+       ========================================================================== */
+    function downloadFullBackupJSON() {
+      if (studentsDB.length === 0) {
+        showToast('No records available to back up.', 'error');
+        return;
+      }
+      const backupPayload = {
+        system: 'LYN-ENROL-SYS',
+        exportedAt: new Date().toISOString(),
+        totalRecords: studentsDB.length,
+        records: studentsDB
+      };
+      const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const filename = `LYN_ENROLMENT_BACKUP_${todayStr}.json`;
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(link.href);
+      showToast(`Full database backup saved (${filename})!`, 'success');
+    }
+
+    function parseCSVLine(line) {
+      const result = [];
+      let current = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            current += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === ',' && !inQuotes) {
+          result.push(current.trim());
+          current = '';
+        } else {
+          current += ch;
+        }
+      }
+      result.push(current.trim());
+      return result;
+    }
+
+    function normalizeImportedDate(dateStr) {
+      if (!dateStr) return todayStr;
+      const clean = dateStr.trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) return clean;
+      const parsed = new Date(clean);
+      if (!isNaN(parsed.getTime())) {
+        return toLocalDateStr(parsed);
+      }
+      return todayStr;
+    }
+
+    function handleImportOldData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const content = e.target.result;
+          let importedRecords = [];
+
+          if (file.name.toLowerCase().endsWith('.json')) {
+            const parsed = JSON.parse(content);
+            importedRecords = Array.isArray(parsed) ? parsed : (parsed.records || []);
+          } else if (file.name.toLowerCase().endsWith('.csv')) {
+            const lines = content.replace(/^\uFEFF/, '').split(/\r?\n/).filter(l => l.trim().length > 0);
+            if (lines.length > 1) {
+              for (let i = 1; i < lines.length; i++) {
+                const cols = parseCSVLine(lines[i]);
+                if (cols.length < 4) continue;
+                const enrollIso = normalizeImportedDate(cols[5]);
+                const expiryIso = cols[6] ? normalizeImportedDate(cols[6]) : computeExpiryDateFromEnrollment(enrollIso);
+                const amountVal = String(parseFloat(cols[11]) || 350);
+                importedRecords.push({
+                  id: cols[0] || ('LYN-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000)),
+                  nameEn: cols[1] || 'Student',
+                  nameAr: cols[2] || autoTranslateEnglishToArabic(cols[1] || ''),
+                  phone: cols[3] || '+218 ',
+                  grade: cols[4] || 'Intermediate (B1)',
+                  enrollDate: enrollIso,
+                  expiryDate: expiryIso,
+                  paymentMode: cols[9] || 'Cash',
+                  delayedDate: cols[10] ? normalizeImportedDate(cols[10]) : '',
+                  amount: amountVal,
+                  partialFees: amountVal,
+                  remainingFees: '0',
+                  issueTimestamp: cols[12] || new Date().toLocaleString('en-US')
+                });
+              }
+            }
+          }
+
+          if (!importedRecords.length) {
+            showToast('No valid student records found in the selected file.', 'error');
+            event.target.value = '';
+            return;
+          }
+
+          // Merge without duplicating identical Receipt IDs
+          const existingIds = new Set(studentsDB.map(s => s.id));
+          let addedCount = 0;
+
+          importedRecords.forEach(rec => {
+            if (!rec.nameEn) return;
+            const recordId = rec.id && !existingIds.has(rec.id)
+              ? rec.id
+              : ('LYN-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000));
+            existingIds.add(recordId);
+
+            studentsDB.unshift({
+              id: recordId,
+              nameEn: rec.nameEn,
+              nameAr: rec.nameAr || autoTranslateEnglishToArabic(rec.nameEn),
+              phone: rec.phone || '+218 ',
+              grade: rec.grade || 'Intermediate (B1)',
+              enrollDate: normalizeImportedDate(rec.enrollDate),
+              expiryDate: rec.expiryDate ? normalizeImportedDate(rec.expiryDate) : computeExpiryDateFromEnrollment(normalizeImportedDate(rec.enrollDate)),
+              amount: String(rec.amount || '350'),
+              partialFees: String(rec.partialFees !== undefined ? rec.partialFees : (rec.amount || '350')),
+              remainingFees: String(rec.remainingFees || '0'),
+              paymentMode: rec.paymentMode || 'Cash',
+              delayedDate: rec.delayedDate || '',
+              issueTimestamp: rec.issueTimestamp || new Date().toLocaleString('en-US')
+            });
+            addedCount++;
+          });
+
+          saveDB();
+          renderTable();
+          renderHistoryLedger();
+          updateStats();
+          showToast(`Successfully transferred ${addedCount} student record(s)!`, 'success');
+        } catch (err) {
+          console.error('Import error:', err);
+          showToast('Invalid file format. Please select a valid LYN .json or .csv file.', 'error');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function renderHistoryLedger() {
+      const container = document.getElementById('history-ledger-container');
+      if (!container) return;
+      const query = (document.getElementById('history-search-input').value || '').toLowerCase().trim();
+      const simDate = getSelectedSimulationDate();
+
+      const filtered = studentsDB.filter(st =>
+        !query ||
+        st.nameEn.toLowerCase().includes(query) ||
+        st.nameAr.toLowerCase().includes(query) ||
+        st.phone.includes(query)
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-slate-400 text-xs font-semibold">No enrollment history found.</div>`;
+        return;
+      }
+
+      // Group records by student name/phone
+      const grouped = {};
+      filtered.forEach(st => {
+        const key = `${st.nameEn.toLowerCase()}_${st.phone.replace(/\s+/g, '')}`;
+        if (!grouped[key]) grouped[key] = [];
+        grouped[key].push(st);
+      });
+
+      container.innerHTML = Object.values(grouped).map(records => {
+        const latest = records[0];
+        const sessionsHtml = records.map(rec => {
+          const { status, text } = calculateStatusFromDates(rec.enrollDate, simDate);
+          const dotClass = status === 'GREEN' ? 'bg-emerald-500' : (status === 'AMBER' ? 'bg-amber-500' : 'bg-red-500');
+          return `
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 px-3 py-2 rounded-lg border border-slate-200 text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-sm ${dotClass}"></span>
+                <span class="font-mono font-bold text-slate-700">${escapeHtml(rec.id)}</span>
+                <span class="text-slate-600">${escapeHtml(rec.grade)}</span>
+              </div>
+              <div class="font-mono text-slate-600">
+                ${formatDateEnglish(rec.enrollDate)} &rarr; <strong>${formatDateEnglish(rec.expiryDate)}</strong>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-700">${escapeHtml(text)}</span>
+                <button type="button" onclick='viewReceiptById("${rec.id}")' class="text-lyn-blue hover:underline font-bold">Bill</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="border border-slate-200 rounded-xl p-3.5 space-y-2.5 bg-white shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="font-bold text-sm text-slate-900">${escapeHtml(latest.nameEn)}</span>
+                <span class="font-arabic text-sm font-bold text-lyn-blue mx-2" dir="rtl">${escapeHtml(latest.nameAr)}</span>
+                <span class="font-mono text-xs text-slate-500">${escapeHtml(latest.phone)}</span>
+              </div>
+              <button type="button" onclick='matchedHistoryStudent = ${JSON.stringify(latest).replace(/'/g, "&#39;")}; recallMatchedStudentHistory();' class="bg-blue-50 hover:bg-lyn-blue text-lyn-blue hover:text-white text-xs font-bold px-3 py-1 rounded-lg transition">
+                <i class="fa-solid fa-rotate-left"></i> Re-Enroll Student
+              </button>
+            </div>
+            <div class="space-y-1.5">${sessionsHtml}</div>
+          </div>
+        `;
+      }).join('');
     }
 
     /* ==========================================================================
@@ -2071,6 +2425,8 @@
           enrollDate: e1,
           expiryDate: exp1Str,
           amount: '350',
+          partialFees: '350',
+          remainingFees: '0',
           paymentMode: 'Cash',
           delayedDate: '',
           issueTimestamp: d1.toLocaleDateString() + ', 10:30 AM'
@@ -2084,8 +2440,10 @@
           enrollDate: e2,
           expiryDate: exp2Str,
           amount: '400',
+          partialFees: '250',
+          remainingFees: '150',
           paymentMode: 'Bank Transfer',
-          delayedDate: '',
+          delayedDate: toLocalDateStr(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 5)),
           issueTimestamp: d2.toLocaleDateString() + ', 02:15 PM'
         },
         {
@@ -2097,6 +2455,8 @@
           enrollDate: e3,
           expiryDate: exp3Str,
           amount: '500',
+          partialFees: '200',
+          remainingFees: '300',
           paymentMode: 'Delayed',
           delayedDate: toLocalDateStr(new Date()),
           issueTimestamp: d3.toLocaleDateString() + ', 11:00 AM'
@@ -2106,6 +2466,7 @@
       saveDB();
       renderTable();
       renderHistoryLedger();
+      checkAndSendFiveDayReminders();
       showToast('Sample students loaded with Sat–Wed school calendar!', 'success');
     }
 
@@ -2171,6 +2532,7 @@
       } else {
         renderTable();
         renderHistoryLedger();
+        checkAndSendFiveDayReminders();
       }
     };
   </script>
